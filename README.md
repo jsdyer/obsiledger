@@ -5,7 +5,7 @@
 Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.
 
 <!-- coolcode:guide -->
-Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Missing years have no reported row.
+Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -13,6 +13,8 @@ Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received fro
 The reviewed 2022–2025 [annual reports](https://www.obsi.ca/en/news-publications/annual-reports/) have 192 firm-year rows. Each entry in web/data/reports.json contains the printed firm name, physical PDF page, received, opened, final recommendations (closed cases in 2025) and resolved to satisfaction. Apostrophes and footnote markers are normalized. The sum checks exclude printed subtotals. The CSV includes the original page for every row. Annual counts cover different cohorts. The scope of credit unions changes and the single external complaints body transition affects 2025. Avoid rankings of service quality or success rates.
 
 The separate web/data/cases.json contains short editorial topic descriptions and links to 60 public banking studies. No personal case files or case narratives are republished. For the much larger indexed register use the [official banking case summaries](https://www.obsi.ca/en/case-data-insights/banking-case-summaries/). This independent tool is unaffiliated with OBSI.
+
+Quarterly counts in web/data/quarters.json transcribe page 5 of the linked Q2 2026 report. Keep eight consecutive preliminary quarters from one edition, verify both sectors sum to the printed totals and update the dates on the page when replacing them. These industry totals are independent of the annual firm filter. Filing links in settings.json match the published bank label to its issuer by ticker and SEC CIK. Add the reverse match in Filing Delta when expanding. Subsidiaries stay separate.
 
 ## Expand or customize
 

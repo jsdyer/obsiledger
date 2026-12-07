@@ -102,3 +102,27 @@ li {
     display: none;
   }
 }
+.filings {
+  padding: 0.8rem;
+  border-left: 4px solid currentColor;
+  margin-block: 1rem;
+}
+.filings p {
+  margin: 0.4rem 0 0;
+}
+#pairs table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+#pairs th,
+#pairs td {
+  text-align: right;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+#pairs th:first-child {
+  text-align: left;
+  width: 3.5rem;
+}

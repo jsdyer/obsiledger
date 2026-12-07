@@ -13,6 +13,11 @@ def exercise(page,url):
     page.locator('#work').wait_for(timeout=45000)
     assert page.title() and page.locator('link[rel=canonical]').count()==1
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert '0001000275' in page.locator('.filings a').get_attribute('href')
+    page.select_option('#peer','TD Bank Group')
+    assert 'TD Bank Group' in page.inner_text('#pairs')
+    page.select_option('#sector','2')
+    assert '221' in page.inner_text('#change')
     page.fill('#search','RBC')
     assert '1,172' in page.inner_text('#detail')
     page.get_by_text('Copy citation',exact=True).click()

@@ -15,8 +15,8 @@ import {
 } from "./common.mjs";
 import { fields, matches, ranked, series, source } from "./model.mjs";
 async function main() {
-  const [reports, cases, cfg] = await Promise.all(
-    ["reports", "cases", "settings"].map(read),
+  const [reports, cases, cfg, quarters] = await Promise.all(
+    ["reports", "cases", "settings", "quarters"].map(read),
   );
   const years = Object.keys(reports).sort().reverse();
   options($("year"), years, params.get("year") || years[0]);
@@ -30,6 +30,66 @@ async function main() {
     limit = 6;
   $("search").value = params.get("search") || "";
   $("topic").value = params.get("topic") || "";
+  const names = [
+    ...new Set(
+      Object.values(reports).flatMap((ed) => ed.rows.map((r) => r[0])),
+    ),
+  ].sort();
+  options($("peer"), names, params.get("peer") || cfg.peer);
+  if (["1", "2", "3"].includes(params.get("sector")))
+    $("sector").value = params.get("sector");
+  function trend() {
+    const m = +$("sector").value,
+      rows = quarters.rows,
+      last = rows.at(-1),
+      prev = rows.at(-2),
+      year = rows.at(-5);
+    $("change").textContent =
+      last[0] +
+      " had " +
+      num(last[m]) +
+      " cases opened, compared with " +
+      num(prev[m]) +
+      " the previous quarter and " +
+      num(year[m]) +
+      " a year earlier.";
+    const max = Math.max(...rows.map((r) => r[m]));
+    $("quarters").replaceChildren(
+      ...rows.map((r) => {
+        const a = link("", quarters.url, "annual");
+        a.append(el("b", r[0]), meter(r[m], max), el("span", num(r[m])));
+        return a;
+      }),
+    );
+  }
+  $("sector").onchange = trend;
+  trend();
+  $("peer").onchange = draw;
+  function compare(m) {
+    const peer = $("peer").value,
+      node = $("pairs");
+    if (!firm || firm === peer) {
+      node.textContent = firm
+        ? "Choose a different firm to compare."
+        : "Select a firm above to compare.";
+      return;
+    }
+    const table = el("table"),
+      head = table.createTHead().insertRow();
+    for (const s of ["Year", firm, peer]) head.append(el("th", s));
+    const body = table.createTBody();
+    for (const y of years) {
+      const row = body.insertRow();
+      row.append(el("th", y));
+      for (const n of [firm, peer]) {
+        const r = reports[y].rows.find((r) => r[0] === n);
+        row
+          .insertCell()
+          .append(r ? link(num(r[m + 2]), source(reports[y], r)) : "No row");
+      }
+    }
+    node.replaceChildren(el("h3", fields[m] + " by report year"), table);
+  }
   function draw() {
     const year = $("year").value,
       ed = reports[year],
@@ -37,6 +97,7 @@ async function main() {
       rows = ranked(ed.rows, $("search").value, m, cfg.aliases);
     const all = ranked(ed.rows, "", m, cfg.aliases);
     if (!rows.some((r) => r[0] === firm)) firm = rows[0]?.[0] || "";
+    compare(m);
     const r = rows.find((r) => r[0] === firm),
       detail = $("detail");
     $("ranking").textContent = fields[m] + " · " + year;
@@ -125,6 +186,26 @@ async function main() {
       ),
       el("h3", fields[m] + " by report year"),
     );
+    if (Object.hasOwn(cfg.filings, firm)) {
+      const [symbol, cik] = cfg.filings[firm];
+      detail
+        .querySelector("h2")
+        .after(
+          box(
+            "div",
+            "filings",
+            link(
+              "Open " + symbol + " in Filing Delta →",
+              "/filingdelta/?cik=" + cik + "#workspace",
+            ),
+            el(
+              "p",
+              "Compare the bank’s SEC filings and reported figures. Consolidated accounts can include other businesses and countries. Check fiscal dates before comparing years.",
+              "sub",
+            ),
+          ),
+        );
+    }
     const quote =
       year +
       " OBSI Annual Report, " +
@@ -240,6 +321,8 @@ async function main() {
     year: $("year").value,
     metric: $("metric").value,
     firm,
+    peer: $("peer").value,
+    sector: $("sector").value,
     search: $("search").value,
     topic: $("topic").value,
   }));

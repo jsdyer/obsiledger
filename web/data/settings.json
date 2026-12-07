@@ -17,5 +17,28 @@
     "account",
     "credit card",
     "business"
-  ]
+  ],
+  "filings": {
+    "Royal Bank of Canada": [
+      "RY",
+      "0001000275"
+    ],
+    "TD Bank Group": [
+      "TD",
+      "0000947263"
+    ],
+    "Bank of Montreal": [
+      "BMO",
+      "0000927971"
+    ],
+    "Canadian Imperial Bank of Commerce": [
+      "CM",
+      "0001045520"
+    ],
+    "Bank of Nova Scotia (The)": [
+      "BNS",
+      "0000009631"
+    ]
+  },
+  "peer": "Bank of Montreal"
 }

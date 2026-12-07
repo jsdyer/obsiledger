@@ -28,3 +28,12 @@ test("a new firm can be searched by an alias", () =>
       .length,
     1,
   ));
+
+test("quarterly totals reconcile and issuer IDs stay distinct", () => {
+  const { rows } = read("quarters");
+  assert.equal(rows.length, 8);
+  for (const [, b, i, t] of rows) assert.equal(b + i, t);
+  const ids = Object.values(read("settings").filings).map((x) => x[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) assert.match(id, /^\d{10}$/);
+});
