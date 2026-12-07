@@ -1,21 +1,30 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = (name) =>
+  JSON.parse(
+    readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)),
+  );
+import { ranked, series, source } from "../web/model.mjs";
+test("all annual figures match the report totals, without duplicate firms", () => {
+  const data = read("reports");
+  for (const ed of Object.values(data)) {
+    assert.equal(new Set(ed.rows.map((r) => r[0])).size, ed.rows.length);
+    assert.ok(ed.rows.some((r) => r[0] === "B2B Bank"));
+    assert.deepEqual(
+      ed.total,
+      ed.total.map((_, i) => ed.rows.reduce((v, r) => v + r[i + 2], 0)),
+    );
+    for (const r of ed.rows)
+      assert.match(source(ed, r), /^https:\/\/www.obsi.ca\/.+#page=\d+$/);
+  }
+  const [r] = ranked(data[2025].rows, "RBC", 1, read("settings").aliases);
+  assert.deepEqual(r.slice(2), [1377, 1172, 846, 198]);
+  assert.equal(series(data, r[0])[0][1], null);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+test("a new firm can be searched by an alias", () =>
+  assert.equal(
+    ranked([["Épargne", 1, 2, 3, 1, 1]], "NEW", 1, { Épargne: "new bank" })
+      .length,
+    1,
+  ));

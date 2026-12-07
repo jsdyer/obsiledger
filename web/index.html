@@ -1,40 +1,28 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA" data-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Canadian bank complaints by firm and year | OBSI Ledger · CoolCode</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a> &nbsp; <a href="{{SOURCE_URL}}">GitHub ↗</a></nav></header>
+<main id="main"><div class="intro"><div class="kicker">Canada &nbsp; / &nbsp; Banking complaints &nbsp; / &nbsp; Independent comparison</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<p id="loading" role="status">Loading the collection…</p><noscript>Enable JavaScript for the interactive controls. The sources and worked example are below.</noscript>
+<div id="work" hidden><div class="controls"><label>Find a firm<input id="search" type="search" placeholder="Try RBC, TD or PC Financial"></label><label>Report year<select id="year"></select></label><label>Compare firms by<select id="metric"></select></label></div>
+<div class="split"><section class="panel focus" aria-label="Selected firm"><div id="detail" aria-live="polite"></div><a class="cta" href="https://www.obsi.ca/en/case-data-insights/banking-case-summaries/">Read individual banking case summaries at OBSI ↗</a></section>
+<section class="panel"><h2 id="ranking"></h2><p id="scope" class="sub"></p><div id="firms"></div><button class="gap" id="more">Show all firms</button></section></div>
+<p class="gap"><strong>Why does a bank disappear in earlier years?</strong> On <a href="https://www.obsi.ca/en/for-consumers/faqs/single-ecb-transition-faqs/">November 1, 2024</a>, OBSI became the sole external complaints body for federally regulated banks. Some firms first appear in the 2025 report. A missing row has no reported count.</p>
+<section class="panel gap" id="studies"><div class="eyebrow">Read a similar case</div><h2>Banking case studies</h2><p>Search selected examples written by OBSI. These stories are independent of the firm selection above. For a particular bank, date or outcome, use <a href="https://www.obsi.ca/en/case-data-insights/banking-case-summaries/">OBSI’s searchable summaries</a>.</p>
+<label>Search topics<input id="topic" type="search" placeholder="Try account, mortgage or chargeback"></label><div id="topics" class="row gap"></div><p id="casecount" class="gap" role="status"></p><ul id="cases"></ul><button id="allcases">More examples</button></section>
+<button class="gap" id="csv">Download firm figures (CSV)</button>
+<div class="actions"><button id="share">Copy link to this view</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
+<!-- common-use-links -->
+<section id="sources"><h2>Sources and method</h2><p>This independent index uses the <a href="https://www.obsi.ca/en/news-publications/annual-reports/">Ombudsman for Banking Services and Investments annual reports</a>. Each figure links to its table. For example, the <a href="https://www.obsi.ca/media/r5edfh4r/obsi-ar-25-en-final-mar-12-2026.pdf#page=36">2025 Royal Bank of Canada row</a> lists 1,377 received and 1,172 opened. Use the separate <a href="https://www.obsi.ca/en/case-data-insights/data-cube/">Data Cube</a> for other breakdowns.</p>
+<p>Each year covers November through October ending in the displayed year. The 2022 and 2023 tables include credit unions that appear separately in later reports. Each edition keeps its own scope. Firms and subsidiaries remain separate. Missing rows stay blank.</p>
+<p>Received, opened and closed cases can belong to different intake years. For 2022–24 the third measure is final recommendations. In 2025 OBSI labels this column final recommendations made / closed cases and combines in-mandate and opened cases. A satisfactory resolution can include a correction, apology or goodwill gesture. Dividing these columns would give a misleading success rate. Customer bases, awareness and reporting coverage vary by firm.</p>
+<p>The <a href="https://www.obsi.ca/en/news/case-studies-banking/">case studies</a> have short CoolCode topic labels and link to the original accounts. They illustrate selected situations. OBSI’s separate summaries cover eligible federal banking cases closed from June 30, 2022 and can appear later. No complainant files are held here.</p>
+<p>Selections stay in this tab. A copied link includes your selection after the #. CoolCode counts aggregate visits. Source links open the publisher’s site.</p></section>
+<nav class="row gap" aria-label="Related tools"><a href="/ccts-ledger/">Telecom complaints in CCTS Ledger</a><a href="https://www.obsi.ca/en/case-data-insights/quarterly-case-data/">OBSI quarterly reports</a></nav></main>
+<footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><a href="{{SOURCE_URL}}/tree/main/web/data">Data files on GitHub</a>{{ISSUE_LINK}}</footer></body></html>

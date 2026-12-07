@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "obsiledger",
+  "title": "OBSI Ledger",
+  "description": "Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.",
+  "category": "explorers",
+  "tags": [
+    "bank",
+    "complaints",
+    "RBC",
+    "TD",
+    "BMO",
+    "CIBC",
+    "Scotiabank",
+    "finance",
+    "ombudsman"
+  ],
+  "icon": "messages-square",
+  "url": "/obsiledger/",
+  "source": "https://github.com/jsdyer/obsiledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "OBSI annual firm tables and selected banking case studies."
   }
 }

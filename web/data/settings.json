@@ -1,0 +1,21 @@
+{
+  "firm": "Royal Bank of Canada",
+  "metric": 1,
+  "aliases": {
+    "Royal Bank of Canada": "RBC",
+    "Canadian Imperial Bank of Commerce": "CIBC",
+    "Bank of Nova Scotia (The)": "Scotiabank Scotia",
+    "Bank of Montreal": "BMO",
+    "TD Bank Group": "Toronto Dominion",
+    "President's Choice Bank": "PC Financial",
+    "Amex Bank of Canada": "American Express"
+  },
+  "topics": [
+    "mortgage",
+    "fees",
+    "fraud",
+    "account",
+    "credit card",
+    "business"
+  ]
+}
