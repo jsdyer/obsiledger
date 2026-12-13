@@ -1,0 +1,65 @@
+.ledger-nav,.world-flex {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.ledger-nav {margin:0 0 1.2rem;border-bottom:2px solid var(--accent);gap:.25rem}
+.ledger-nav button {border-radius:6px 6px 0 0;border:1px solid var(--line);border-bottom:none;padding:.6rem 1.05rem;background:var(--paper);color:var(--accent)}
+.ledger-nav button[aria-pressed="true"],.ledger-nav button:hover,#world-examples button:hover,#world-copy:hover {color:#fff;background:var(--accent)}
+#international {background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:clamp(.85rem,2.8vw,2rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#international h2,#international h3 {margin:0}
+#international p {max-width:90ch;margin:.65rem 0 1rem}
+#international label {display:grid;gap:.35rem;font-weight:650;min-width:0}
+#international select {width:100%;min-width:0;font-weight:400}
+#world-examples button {font-size:.9rem;padding:.4rem .7rem;min-height:40px}
+.world-controls,#world-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+#world-warning {background:var(--wash,var(--bg));border-left:4px solid var(--accent);padding:.8rem 1rem;font-size:.93rem;max-width:none!important}
+.world-summary {border-top:4px solid var(--accent);padding-top:1rem;min-width:0}
+.world-summary:nth-child(2) {border-color:#aa491c}
+.world-summary strong {display:block;color:var(--accent);font:700 clamp(1.9rem,3vw,2.8rem)/1.15 Georgia,serif;margin:.45rem 0}
+.world-summary:nth-child(2) strong {color:#933913}
+.world-summary p,#world-scale-note,#world-notes,#world-credit,#world-credit+p {font-size:.92rem;color:var(--muted,#484566)}
+.world-head {justify-content:space-between}
+.world-head label {grid-template-columns:auto minmax(0,1fr);align-items:center}
+.world-year {display:grid;grid-template-columns:4rem minmax(0,1fr);border-top:1px solid var(--line);padding:.88rem 0;gap:.5rem;align-items:center}
+.world-year strong {grid-row:span 2}
+.world-bar {display:grid;grid-template-columns:minmax(14rem,32%) minmax(0,1fr) 12rem;align-items:center;gap:.45rem}
+.world-period,.world-quantity span {font-size:.88rem}
+.world-quantity {display:flex;justify-content:space-between;align-items:baseline;gap:.45rem}
+.world-quantity a {margin-left:auto;font-weight:700}
+.world-track {background:#e5e9ee;height:.88rem;border-radius:3px;overflow:hidden}
+.world-track div {height:100%;background:var(--accent)}
+.world-bar:last-child .world-track div {background:#aa491c}
+.world-actions {padding:1rem 0 1.35rem;border-top:1px solid var(--line);gap:1rem}
+#international[hidden],#world-ready[hidden],#domestic[hidden],#ledger-nav[hidden] {display:none}
+@media(min-width:975px) {
+  .world-controls {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 10rem 9rem}
+}
+@media(max-width:880px) {
+  .world-bar {grid-template-columns:minmax(0,1fr) auto}
+  .world-track {grid-column:1/-1;grid-row:2}
+  .world-quantity {gap:.8rem}
+}
+@media(max-width:640px) {
+  .ledger-nav button {flex:1;padding:.55rem .2rem}
+  #world-results {grid-template-columns:1fr;gap:.1rem}
+  .world-controls {gap:.6rem}
+  .world-controls label:nth-child(-n+2) {grid-column:1/-1}
+  .world-controls label {font-size:.95rem}
+  .world-year,.world-bar {grid-template-columns:1fr}
+  .world-year {gap:.75rem}
+  .world-year strong {grid-row:auto}
+  .world-bar {gap:.15rem}
+  .world-track {grid-row:3}
+  .world-quantity {justify-content:flex-start}
+  .world-head label {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  .ledger-nav,.world-actions,.world-controls,#world-examples,.world-head label {display:none}
+  .world-year,.world-summary {break-inside:avoid}
+  #international {border:none;padding:0}
+  .world-track {print-color-adjust:exact}
+}
+
+#international #world-direction {font-size:1.1rem;font-weight:650;margin:1.3rem 0 .65rem}
+#international #world-results {margin-top:.6rem}
+@media(max-width:640px) {
+  #world-examples {display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  #world-examples button {padding:.33rem .45rem;line-height:1.25;height:100%}
+}

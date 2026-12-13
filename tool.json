@@ -1,7 +1,7 @@
 {
   "id": "obsiledger",
   "title": "OBSI Ledger",
-  "description": "Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.",
+  "description": "Compare Canadian bank complaints by firm and year. See how banking cases changed alongside UK and US complaint figures.",
   "category": "explorers",
   "tags": [
     "bank",
@@ -12,7 +12,11 @@
     "CIBC",
     "Scotiabank",
     "finance",
-    "ombudsman"
+    "ombudsman",
+    "international",
+    "FOS",
+    "FCA",
+    "CFPB"
   ],
   "icon": "messages-square",
   "url": "/obsiledger/",
@@ -21,6 +25,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "OBSI annual firm tables and selected banking case studies."
+    "detail": "OBSI banking reports and case studies, with annual UK FOS, FCA and US CFPB comparisons."
   }
 }

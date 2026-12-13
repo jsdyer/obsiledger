@@ -5,7 +5,7 @@
 Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.
 
 <!-- coolcode:guide -->
-Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row.
+Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row. On International, compare how cases opened changed at OBSI and the UK ombudsman around Canada’s November 2024 coverage expansion. Check the two reporting windows before using a count.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -16,7 +16,21 @@ The separate web/data/cases.json contains short editorial topic descriptions and
 
 Quarterly counts in web/data/quarters.json transcribe page 5 of the linked Q2 2026 report. Keep eight consecutive preliminary quarters from one edition, verify both sectors sum to the printed totals and update the dates on the page when replacing them. These industry totals are independent of the annual firm filter. Filing links in settings.json match the published bank label to its issuer by ticker and SEC CIK. Add the reverse match in Filing Delta when expanding. Subsidiaries stay separate.
 
+## International comparisons
+
+[Explore banking comparisons](https://coolcode.ca/obsiledger/?view=international). Select Canadian banking complaints received or cases opened, then compare their direction of change with a foreign series. The Canadian numbers come directly from the annual firm-table totals in `web/data/reports.json`, independently of the selected firm. Earlier firm totals include credit unions through 2023. Before [1 November 2024](https://www.obsi.ca/en/for-consumers/faqs/single-ecb-transition-faqs/), the banking Data Cube excluded National Bank, RBC, TD, Tangerine and Scotiabank. The change of mandate is a break in coverage. An increase need not indicate a change in service.
+
+- [UK Financial Ombudsman Service annual reports](https://www.gov.uk/government/collections/financial-ombudsman-service-annual-reports) count service-wide new cases for years ending in March, including non-bank products.
+- [UK Financial Conduct Authority](https://www.fca.org.uk/data/complaints-data) counts complaints opened by firms in Banking and credit cards. We sum both calendar halves from a reviewed edition. This is an earlier step than an ombudsman case.
+- [US Consumer Financial Protection Bureau](https://www.consumerfinance.gov/data-research/consumer-complaints/) public database totals use year received, include products beyond banking and can change as records are published (CC0).
+
+Financial Ombudsman Service, annual reports and accounts. © Financial Conduct Authority, aggregate complaints data. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+The years label report ends. These are separate systems with different stages, service coverage, windows and customer bases. For each series, change is 100 × (last − first) / first. Index bars show 100 × count / first. A zero base disables indexing. Count bars share one zero-based scale. Missing periods remain blank. Neither chart measures customer risk or service quality. The public link contains just the two series, years and scale. Opening this view reads local static files. Source links take visitors to the named publisher.
+
 ## Expand or customize
+
+Edit `web/comparison.json` to add a series, its reporting end month, definitions and presets. A point contains a whole count and its source URL. Add checked report years while preserving historical entries. In a reviewed [Data Drawer checkout](https://github.com/jsdyer/datadrawer), verify complete years, reuse terms and the latest archive revisions for the ukfos, ukcomplaints and uscomplaints collections. Run `python3 scripts/import_context.py ../datadrawer/web/data` to regenerate `web/benchmarks.json` for matching Canadian years. The third value in each imported row records the Data Drawer capture date. Check the resulting diff and report links before publishing. No visitor requests to external APIs or new credentials are needed. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py`. Push the reviewed change to main for the Pages workflow and check both tabs at the published link.
 
 Review each new annual PDF manually. Add a year with its report URL, four printed totals and one row per named firm, keeping literal zeros. Check definitions, page offsets, subtotal removal and all four sums. Update any changed wording in web/app.mjs and web/index.html. Add topic/link pairs from the case studies section as useful. Adjust aliases, example, topic shortcuts and zero-based metric in web/data/settings.json. Preserve old editions. These editorial checks are manual and there is no scheduled import.
 

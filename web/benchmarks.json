@@ -1,0 +1,68 @@
+{
+  "fos": {
+    "2022": [
+      165263,
+      "https://assets.publishing.service.gov.uk/media/65706a6a809bc3001330816e/Financial-Ombudsman-Service-Annual-Report-and-Accounts-2021-22.pdf#page=7",
+      "2026-12-11"
+    ],
+    "2023": [
+      165149,
+      "https://assets.publishing.service.gov.uk/media/67570c1bd89258d2868daebe/Financial_Ombudsman_Service_Annual_Report_and_Accounts_2023-24_ACC.pdf#page=11",
+      "2026-12-11"
+    ],
+    "2024": [
+      199025,
+      "https://assets.publishing.service.gov.uk/media/6867f9af2557debd867cbcf2/P0455_Annual_Report_2024-25_v11_ACC_v3.pdf#page=22",
+      "2026-12-11"
+    ],
+    "2025": [
+      305918,
+      "https://assets.publishing.service.gov.uk/media/6867f9af2557debd867cbcf2/P0455_Annual_Report_2024-25_v11_ACC_v3.pdf#page=22",
+      "2026-12-11"
+    ]
+  },
+  "fca": {
+    "2022": [
+      1695496,
+      "https://www.fca.org.uk/publication/data/aggregate-complaints-data-2026-h1.xlsx",
+      "2026-12-10"
+    ],
+    "2023": [
+      1789183,
+      "https://www.fca.org.uk/publication/data/aggregate-complaints-data-2026-h1.xlsx",
+      "2026-12-10"
+    ],
+    "2024": [
+      1690604,
+      "https://www.fca.org.uk/publication/data/aggregate-complaints-data-2026-h1.xlsx",
+      "2026-12-10"
+    ],
+    "2025": [
+      1757668,
+      "https://www.fca.org.uk/publication/data/aggregate-complaints-data-2026-h1.xlsx",
+      "2026-12-10"
+    ]
+  },
+  "cfpb": {
+    "2022": [
+      800245,
+      "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&date_received_min=2022-01-01&date_received_max=2022-12-31",
+      "2026-12-10"
+    ],
+    "2023": [
+      1292041,
+      "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&date_received_min=2023-01-01&date_received_max=2023-12-31",
+      "2026-12-10"
+    ],
+    "2024": [
+      2734252,
+      "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&date_received_min=2024-01-01&date_received_max=2024-12-31",
+      "2026-12-10"
+    ],
+    "2025": [
+      5442914,
+      "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&date_received_min=2025-01-01&date_received_max=2025-12-31",
+      "2026-12-10"
+    ]
+  }
+}

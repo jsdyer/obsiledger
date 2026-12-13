@@ -37,6 +37,26 @@ def exercise(page,url):
     page.reload(wait_until='domcontentloaded',timeout=90000)
     page.locator('#work').wait_for(timeout=45000)
     assert page.inner_text("#detail")==before
+    page.click('#world-tab')
+    page.wait_for_selector('#world-ready')
+    assert page.locator('#domestic').is_hidden()
+    assert '5,375' in page.inner_text('#world-results')
+    assert '305,918' in page.inner_text('#world-results')
+    page.select_option('#world-other','fca')
+    page.select_option('#world-first','2024')
+    page.select_option('#world-scale','counts')
+    assert 'abroad=fca' in page.url and 'chart=counts' in page.url
+    assert page.locator('.world-year').count()==2
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    before=page.inner_text('#world-chart')
+    page.reload(wait_until='domcontentloaded',timeout=90000)
+    page.wait_for_selector('#world-ready')
+    assert page.inner_text('#world-chart')==before
+    page.click('#canada-tab')
+    assert page.locator('#domestic').is_visible()
+    page.go_back()
+    page.wait_for_selector('#world-ready')
+    assert page.inner_text('#world-chart')==before
     assert not errors,errors
 if __name__=='__main__':
     live=os.environ.get('LIVE_URL')
@@ -44,7 +64,7 @@ if __name__=='__main__':
     threading.Thread(target=server.serve_forever,daemon=True).start()
     with sync_playwright() as p:
         proxy={'server':os.environ['HTTPS_PROXY']} if live and 'HTTPS_PROXY' in os.environ else None
-        browser=p.chromium.launch(proxy=proxy)
+        browser=p.chromium.launch(proxy=proxy,executable_path=os.environ.get("CHROMIUM_PATH"))
         for width in (1280,320):
             page=browser.new_page(viewport=dict(width=width,height=880),ignore_https_errors=bool(live and proxy))
             exercise(page,live or f'http://127.0.0.1:{server.server_port}/')

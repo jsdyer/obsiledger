@@ -1,0 +1,82 @@
+{
+  "question": "Did banking complaints move in the same direction abroad?",
+  "scope": "Compare changes within each reporting system. The countries cover different products, stages and customers, so a larger count cannot establish worse service.",
+  "caveat": "OBSI became the sole external complaints body for federally regulated banks on 1 November 2024. The 2025 report covers a broader market. Earlier banking data in the Data Cube excludes National Bank, RBC, TD, Tangerine and Scotiabank. The 2022 and 2023 firm tables also include credit unions shown separately later.",
+  "noteURL": "https://www.obsi.ca/en/for-consumers/faqs/single-ecb-transition-faqs/",
+  "domestic": {
+    "opened": {
+      "name": "OBSI",
+      "label": "Banking cases opened",
+      "end": 10,
+      "definition": "The 2025 banking table groups in-mandate and opened cases. Some complaints arrived in earlier years. The November 2024 expansion changed who could file.",
+      "column": 1
+    },
+    "received": {
+      "name": "OBSI",
+      "label": "Banking complaints received",
+      "end": 10,
+      "definition": "Complaints received in the Canadian banking firm table. Some fall outside the mandate or never become opened cases.",
+      "column": 0
+    }
+  },
+  "foreign": {
+    "fos": {
+      "name": "UK · FOS",
+      "label": "New cases",
+      "end": 3,
+      "definition": "The UK Financial Ombudsman Service covers financial products beyond banking, including insurance. This counts new cases across the whole service.",
+      "drawer": "ukfos",
+      "metric": "new"
+    },
+    "fca": {
+      "name": "UK · FCA",
+      "label": "Bank and card intake",
+      "end": 12,
+      "definition": "UK firms reported these complaints to the Financial Conduct Authority. The figures cover banks and credit cards at the firm stage, combining two half-year returns.",
+      "drawer": "ukcomplaints",
+      "metric": "bank",
+      "halves": true
+    },
+    "cfpb": {
+      "name": "US · CFPB",
+      "label": "Published complaints",
+      "end": 12,
+      "definition": "Public database entries by year received by the Consumer Financial Protection Bureau. Includes other products such as credit reporting. Later publication can change totals.",
+      "drawer": "uscomplaints",
+      "metric": "total"
+    }
+  },
+  "examples": [
+    [
+      "When OBSI expanded",
+      "opened",
+      "fos",
+      2024,
+      2025
+    ],
+    [
+      "Before expansion",
+      "opened",
+      "fos",
+      2022,
+      2024
+    ],
+    [
+      "UK firm intake",
+      "received",
+      "fca",
+      2022,
+      2025
+    ],
+    [
+      "US public records",
+      "received",
+      "cfpb",
+      2022,
+      2025
+    ]
+  ],
+  "credit": "Financial Ombudsman Service, annual reports and accounts. © Financial Conduct Authority, aggregate complaints data. Contains public sector information licensed under the Open Government Licence v3.0. US Consumer Financial Protection Bureau public database (CC0).",
+  "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "licenseTitle": "Open Government Licence v3.0"
+}
