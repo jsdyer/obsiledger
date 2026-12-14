@@ -13,7 +13,7 @@ import {
   meter,
   download,
 } from "./common.mjs";
-import { fields, matches, ranked, series, source } from "./model.mjs";
+import { fields, matches, ranked, series, source, stageComparison } from "./model.mjs";
 async function main() {
   const [reports, cases, cfg, quarters] = await Promise.all(
     ["reports", "cases", "settings", "quarters"].map(read),
@@ -68,27 +68,58 @@ async function main() {
   function compare(m) {
     const peer = $("peer").value,
       node = $("pairs");
+    node.replaceChildren();
     if (!firm || firm === peer) {
-      node.textContent = firm
+      $("pair-status").textContent = firm
         ? "Choose a different firm to compare."
         : "Select a firm above to compare.";
       return;
     }
-    const table = el("table"),
-      head = table.createTHead().insertRow();
-    for (const s of ["Year", firm, peer]) head.append(el("th", s));
-    const body = table.createTBody();
-    for (const y of years) {
-      const row = body.insertRow();
-      row.append(el("th", y));
-      for (const n of [firm, peer]) {
-        const r = reports[y].rows.find((r) => r[0] === n);
-        row
-          .insertCell()
-          .append(r ? link(num(r[m + 2]), source(reports[y], r)) : "No row");
+    $("pair-status").textContent = firm + " and " + peer;
+    const selectedYear = $("year").value;
+    for (const { year, stages } of stageComparison(reports, [firm, peer])) {
+      const table = el("table");
+      const caption = table.createCaption();
+      caption.textContent = year + (year === selectedYear ? " · Selected year" : "");
+      const head = table.createTHead().insertRow();
+      for (const label of ["Stage", firm, peer]) {
+        const th = el("th", label);
+        th.scope = "col";
+        head.append(th);
       }
+      const body = table.createTBody();
+      stages.forEach(({ name, changed, values }, i) => {
+        const row = body.insertRow();
+        if (m === i) row.className = "highlight-stage";
+        const title = el("th", name);
+        title.scope = "row";
+        if (changed) title.append(el("small", "Definition changed"));
+        row.append(title);
+        for (const value of values) {
+          const cell = row.insertCell();
+          if (!value) {
+            cell.append(el("small", "No row"));
+            continue;
+          }
+          const { count, url, change, page } = value;
+          const figure = link(num(count), url);
+          figure.title = year + " OBSI report, PDF page " + page;
+          cell.append(figure);
+          if (change != null) {
+            cell.append(el("small", change === 0
+              ? "Unchanged"
+              : (change > 0 ? "+" : "−") + num(Math.abs(change))));
+          }
+        }
+      });
+      const panel = box("div", "pair-year", table);
+      if (year === "2025") {
+        panel.append(el("p", "Coverage expanded on November 1, 2024. The third row now includes closed cases. Compare other changes with care.", "scope-note"));
+      } else if (year === "2024") {
+        panel.append(el("p", "Credit unions now appear separately from this banking table.", "scope-note"));
+      }
+      node.append(panel);
     }
-    node.replaceChildren(el("h3", fields[m] + " by report year"), table);
   }
   function draw() {
     const year = $("year").value,
@@ -100,7 +131,8 @@ async function main() {
     compare(m);
     const r = rows.find((r) => r[0] === firm),
       detail = $("detail");
-    $("ranking").textContent = fields[m] + " · " + year;
+    $("metric").options[2].text = +year >= 2025 ? "Closed cases¹" : fields[2];
+    $("ranking").textContent = $("metric").options[m].text + " · " + year;
     $("scope").textContent =
       rows.length +
       " of " +
@@ -162,6 +194,10 @@ async function main() {
     detail.replaceChildren(
       el("div", "OBSI annual report  /  " + year, "eyebrow"),
       el("h2", firm),
+      button("Compare all stages with a second firm ↓", () => {
+        $("compare").scrollIntoView();
+        $("peer").focus({ preventScroll: true });
+      }, "plain noprint"),
       box(
         "div",
         "figures",
@@ -184,7 +220,7 @@ async function main() {
         "¹ OBSI calls this final recommendations made / closed cases in 2025. Each column counts activity during the year. A satisfactory resolution can be non-monetary.",
         "sub gap",
       ),
-      el("h3", fields[m] + " by report year"),
+      el("h3", (m === 2 ? "Final recommendations / closed cases" : fields[m]) + " by report year"),
     );
     if (Object.hasOwn(cfg.filings, firm)) {
       const [symbol, cik] = cfg.filings[firm];

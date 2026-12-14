@@ -14,7 +14,16 @@ def exercise(page,url):
     assert page.title() and page.locator('link[rel=canonical]').count()==1
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert '0001000275' in page.locator('.filings a').get_attribute('href')
+    page.get_by_role('button',name='Compare all stages',exact=False).click()
+    assert page.locator('#peer').evaluate('e=>e===document.activeElement')
+    first=page.locator('#pairs table').first
+    assert '1,377' in first.inner_text() and '1,172' in first.inner_text()
+    assert 'Definition changed' in first.inner_text()
+    assert '−262' in first.inner_text()
+    assert first.locator('tbody a').first.get_attribute('href').endswith('#page=36')
     page.select_option('#peer','TD Bank Group')
+    assert '985' in first.inner_text()
+    assert 'No row' in page.locator('#pairs table').nth(1).inner_text()
     assert 'TD Bank Group' in page.inner_text('#pairs')
     page.select_option('#sector','2')
     assert '221' in page.inner_text('#change')

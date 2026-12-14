@@ -55,7 +55,14 @@
 <div id="work" hidden><div class="controls"><label>Find a firm<input id="search" type="search" placeholder="Try RBC, TD or PC Financial"></label><label>Report year<select id="year"></select></label><label>Compare firms by<select id="metric"></select></label></div>
 <div class="split"><section class="panel focus" aria-label="Selected firm"><div id="detail" aria-live="polite"></div><a class="cta" href="https://www.obsi.ca/en/case-data-insights/banking-case-summaries/">Read individual banking case summaries at OBSI ↗</a></section>
 <section class="panel"><h2 id="ranking"></h2><p id="scope" class="sub"></p><div id="firms"></div><button class="gap" id="more">Show all firms</button></section></div>
-<section class="panel gap" id="compare"><h2>Put two firms side by side</h2><label>Compare the selected firm with<select id="peer"></select></label><div id="pairs" aria-live="polite"></div><p>Choose a figure to open its report page. A larger firm can have more customers. Counts alone cannot tell you which bank has a higher complaint rate.</p></section>
+<section class="panel gap" id="compare" aria-labelledby="compare-heading">
+  <h2 id="compare-heading">Two firms, stage by stage</h2>
+  <label>Compare the selected firm with<select id="peer"></select></label>
+  <p class="gap">OBSI may open a case in a different year from when it received the complaint. Compare the same stage across firms. These counts cannot tell you which bank has a higher complaint rate.</p>
+  <p class="sub">Select a count for its PDF page. A plus or minus shows the change since the previous report year (November to October). We skip changes across missing rows and new definitions.</p>
+  <p id="pair-status" role="status"></p>
+  <div id="pairs"></div>
+</section>
 <p class="gap"><strong>Why does a bank disappear in earlier years?</strong> On <a href="https://www.obsi.ca/en/for-consumers/faqs/single-ecb-transition-faqs/">November 1, 2024</a>, OBSI became the sole external complaints body for federally regulated banks. Before then the banking Data Cube excluded National Bank, RBC, TD, Tangerine and Scotiabank. Some firms first appear in the 2025 report. A missing row has no reported count.</p>
 <section class="panel gap"><div class="eyebrow">Across all firms</div><h2>How many cases did OBSI open each quarter?</h2><label>Type of case<select id="sector"><option value="1">Banking services</option><option value="2">Investments</option><option value="3">Both sectors</option></select></label><p id="change" role="status"></p><div id="quarters"></div><p class="sub">Preliminary figures from the Q2 2026 report. OBSI’s year starts in November. Q2 2026 covers February through April 2026. Bank and year filters above apply only to the annual tables. Coverage changed in November 2024.</p></section>
 <section class="panel gap" id="studies"><div class="eyebrow">Read a similar case</div><h2>Banking case studies</h2><p>Search selected examples written by OBSI. These stories are independent of the firm selection above. For a particular bank, date or outcome, use <a href="https://www.obsi.ca/en/case-data-insights/banking-case-summaries/">OBSI’s searchable summaries</a>.</p>

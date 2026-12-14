@@ -124,5 +124,52 @@ li {
 }
 #pairs th:first-child {
   text-align: left;
-  width: 3.5rem;
+  width: 36%;
+}
+
+#pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.4rem;
+}
+#pairs caption {
+  padding: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: left;
+}
+#pairs th,
+#pairs td {
+  border-bottom-color: var(--line);
+  vertical-align: top;
+}
+#pairs td a {
+  font-weight: 700;
+}
+#pairs small {
+  display: block;
+  font-size: .8rem;
+  font-weight: 450;
+}
+#pairs .highlight-stage {
+  background: #e1f3ef;
+}
+#pairs .highlight-stage th {
+  box-shadow: inset 3px 0 var(--accent);
+  padding-left: .5rem;
+}
+.scope-note {
+  color: #6b4106;
+  background: #fff2d7;
+  padding: .6rem;
+  font-size: .87rem;
+}
+.pair-year {
+  break-inside: avoid;
+}
+@media print {
+  #compare {
+    break-inside: auto;
+  }
 }
